@@ -1,0 +1,158 @@
+.login-page {
+  height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 20px;
+}
+
+.login-form-wrapper {
+  padding: 2rem;
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  border-radius: 12px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.login-title {
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--color-black);
+  margin-bottom: 0.25rem;
+}
+
+.login-subtitle {
+  color: var(--color-gray-600);
+  font-size: 0.9rem;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.login-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.login-footer p {
+  color: var(--color-gray-600);
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.login-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+  color: var(--color-black);
+}
+
+@media (max-width: 768px) {
+  .login-page {
+    height: calc(100vh - 70px);
+  }
+  
+  .login-container {
+    padding: 0 15px;
+  }
+  
+  .login-form-wrapper {
+    padding: 1.5rem;
+  }
+  
+  .login-title {
+    font-size: 1.5rem;
+  }
+  
+  .login-header {
+    margin-bottom: 1.25rem;
+  }
+  
+  .login-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .login-form .form-group {
+    margin-bottom: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    height: calc(100vh - 60px);
+  }
+  
+  .login-container {
+    padding: 0 12px;
+  }
+  
+  .login-form-wrapper {
+    padding: 1rem;
+  }
+  
+  .login-title {
+    font-size: 1.25rem;
+  }
+  
+  .login-header {
+    margin-bottom: 1rem;
+  }
+  
+  .login-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .login-form .form-group {
+    margin-bottom: 0.75rem;
+  }
+  
+  .login-btn {
+    margin-top: 0.5rem;
+  }
+  
+  .login-footer {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+  
+  .login-footer p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,150 @@
+.register-page {
+  height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-gray-50) 0%,
+    var(--color-white) 100%
+  );
+  padding: 1.25rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.register-form-wrapper {
+  border-radius: 0 !important;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.register-form-wrapper {
+  width: 100%;
+  max-height: 100%;
+  padding: 1.1rem 1.1rem 1.2rem;
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+
+.register-header {
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+.register-title {
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-black);
+  margin-bottom: 0.1rem;
+}
+
+/* ---------- Form ---------- */
+
+.register-form {
+  width: 100%;
+}
+
+.register-form .form-group {
+  margin-bottom: 0.55rem;
+}
+
+.register-form .form-group label {
+  font-size: 0.8rem;
+}
+
+.register-form .form-input {
+  height: 38px;
+  font-size: 0.85rem;
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 0.35rem;
+  height: 40px;
+}
+
+/* ---------- Footer ---------- */
+
+.register-footer {
+  text-align: center;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  padding-bottom: 0.3rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.register-footer p {
+  color: var(--color-gray-600);
+  font-size: 0.75rem;
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.register-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+  color: var(--color-black);
+}
+
+/* ======================
+   Tablet
+====================== */
+
+@media (max-width: 768px) {
+  .register-page {
+    height: calc(100vh - 70px);
+    padding: 1rem 0;
+  }
+
+  .register-form-wrapper {
+    padding: 1rem;
+  }
+
+  .register-title {
+    font-size: 1.15rem;
+  }
+}
+
+/* ======================
+   Mobile
+====================== */
+
+@media (max-width: 480px) {
+  .register-page {
+    height: calc(100vh - 60px);
+    padding: 0.75rem 0;
+  }
+
+  .register-form-wrapper {
+    padding: 0.9rem;
+  }
+
+  .register-title {
+    font-size: 1.05rem;
+  }
+
+  .register-btn {
+    height: 38px;
+  }
+
+  .register-footer p {
+    font-size: 0.72rem;
+  }
+}

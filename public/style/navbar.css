@@ -1,0 +1,253 @@
+:root {
+  --navbar-height: 60px;
+
+  --navbar-yellow: #facc15;
+  --navbar-yellow-hover: #eab308;
+
+  --navbar-red: #ef4444;
+  --navbar-red-hover: #dc2626;
+
+  --navbar-text-dark: #1f2937;
+}
+
+/* ======================================
+   GLOBAL NAVBAR
+   ====================================== */
+
+.navbar {
+  height: var(--navbar-height);
+  min-height: var(--navbar-height);
+  max-height: var(--navbar-height);
+
+  display: flex;
+  align-items: center;
+
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-200);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-container {
+  height: 100%;
+  width: 100%;
+
+  padding: 0 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ======================================
+   LOGO
+   ====================================== */
+
+.navbar-logo {
+  color: var(--color-primary);
+  font-size: 1.75rem;
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+}
+
+/* ======================================
+   NAV LINKS (YELLOW)
+   ====================================== */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-link {
+  background-color: var(--navbar-yellow);
+  color: var(--navbar-text-dark);
+
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-link:hover {
+  background-color: var(--navbar-yellow-hover);
+  transform: translateY(-1px);
+}
+
+.navbar-link.active {
+  background-color: var(--navbar-yellow-hover);
+}
+
+/* ======================================
+   LOGOUT BUTTON (RED)
+   ====================================== */
+
+.navbar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  height: 38px;
+  padding: 0 18px;
+
+  background-color: var(--navbar-red);
+  border: none;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-logout-btn:hover {
+  background-color: var(--navbar-red-hover);
+  transform: translateY(-1px);
+}
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar-username {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ======================================
+   SETTINGS LINK (GRAY / SECONDARY)
+   ====================================== */
+
+.navbar-settings-link {
+  background-color: #e5e7eb; /* Changed from transparent to gray */
+  color: #374151; /* Darker text color for better contrast */
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+
+  font-family: "Bio Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-settings-link svg {
+  flex-shrink: 0;
+}
+
+.navbar-settings-link:hover {
+  background-color: #d1d5db; /* Darker gray on hover */
+  color: #1f2937;
+  transform: translateY(-1px);
+}
+
+/* Optional: active state if you add it later */
+.navbar-settings-link.active {
+  background-color: #d1d5db;
+  color: #111827;
+}
+
+.navbar-select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.navbar-store-selector {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 10px 40px 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-store-selector:hover {
+  background-color: #e5e7eb;
+}
+
+.navbar-store-selector:focus {
+  outline: none;
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+}
+
+.navbar-select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #374151;
+  border-bottom: 2px solid #374151;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+
+/* ======================================
+   RESPONSIVE
+   ====================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 56px;
+  }
+
+  .navbar-logo {
+    font-size: 1.4rem;
+  }
+
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .navbar-link {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 52px;
+  }
+
+  .navbar-logo {
+    font-size: 1.25rem;
+  }
+}

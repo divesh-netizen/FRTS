@@ -1,0 +1,638 @@
+/* Buffer Debug Panel — Complete CSS
+   Comprehensive button coverage and visual system for the debug panel.
+   - All interactive elements (every button inside the panel) are styled.
+   - Accessible focus states, disabled states, hover/active animations.
+   - Responsive rules included.
+*/
+
+/* Design tokens */
+:root{
+  --dbg-bg: #FFFFFF;
+  --dbg-accent: #E12424;        /* primary brand */
+  --dbg-accent-dark: #B91C1C;
+  --dbg-warning: #F59E0B;
+  --dbg-warning-ink: #92400E;
+  --dbg-muted: #F8FAFC;
+  --dbg-border: #E2E8F0;
+  --dbg-text: #374151;
+  --dbg-subtext: #64748B;
+  --dbg-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  --dbg-radius: 12px;
+  --dbg-radius-sm: 6px;
+  --dbg-font: 'Bio Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dbg-transition: 180ms cubic-bezier(.2,.9,.3,1);
+  --dbg-z: 1000;
+  --dbg-scrollbar-w: 6px;
+  --dbg-panel-width: 320px;
+  --dbg-panel-max-height: 400px;
+}
+
+/* Reset & base */
+.debug-panel, .debug-panel * {
+  box-sizing: border-box;
+  font-family: var(--dbg-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Generic button base used across panel */
+.debug-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dbg-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: transform var(--dbg-transition), background var(--dbg-transition), box-shadow var(--dbg-transition), border-color var(--dbg-transition), color var(--dbg-transition);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus styles for accessibility */
+.debug-btn:focus,
+.debug-btn:focus-visible,
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(225,36,36,0.12);
+  transform: translateY(-1px);
+}
+
+/* Disabled */
+.debug-btn[disabled],
+button[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Primary / filled button */
+.debug-btn--primary,
+.debug-search-btn,
+.debug-toggle-button,
+.debug-person-btn {
+  background: var(--dbg-accent);
+  color: #fff;
+  border-color: var(--dbg-accent);
+  box-shadow: 0 4px 8px rgba(225,36,36,0.12);
+}
+
+.debug-btn--primary:hover,
+.debug-search-btn:hover,
+.debug-toggle-button:hover,
+.debug-person-btn:hover {
+  background: var(--dbg-accent-dark);
+  border-color: var(--dbg-accent-dark);
+  transform: translateY(-2px);
+}
+
+/* Danger / destructive (close buttons that are primary visually) */
+.debug-btn--danger,
+.debug-close-button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Accent close button hover */
+.debug-close-button:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+
+/* Secondary / ghost button */
+.debug-btn--ghost {
+  background: transparent;
+  color: var(--dbg-accent);
+  border: 1px solid transparent;
+}
+
+.debug-btn--ghost:hover {
+  background: rgba(225,36,36,0.06);
+  color: var(--dbg-accent-dark);
+}
+
+/* Small icon buttons */
+.debug-btn--icon {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Small compact variant for tight UI */
+.debug-btn--small {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+/* Toggle button (global toggle shown outside panel) */
+.debug-toggle-button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid var(--dbg-accent);
+  background: var(--dbg-accent);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--dbg-font);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.debug-toggle-button:hover {
+  background: #fff;
+  color: var(--dbg-accent);
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(225,36,36,0.08);
+}
+
+/* Loading variant for toggle */
+.debug-toggle-button.loading {
+  background: var(--dbg-warning);
+  border-color: var(--dbg-warning);
+  animation: dbg-pulse 1.5s infinite;
+}
+
+/* Panel container */
+.debug-panel {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+
+  z-index: 2147483647; /* max safe z-index */
+  isolation: isolate;
+
+  width: 320px;
+  max-height: 420px;
+
+  background: #FFFFFF;
+  border: 2px solid #E12424;
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Header */
+.debug-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--dbg-accent);
+  color: #fff;
+  border-bottom: 1px solid rgba(225,36,36,0.08);
+}
+.debug-panel-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* Loading indicator inside header */
+.debug-loading-indicator {
+  font-size: 11px;
+  font-weight: 700;
+  animation: dbg-pulse 1.5s infinite;
+}
+
+/* Panel content scroll area */
+.debug-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  background: transparent;
+  padding: 0;
+}
+
+/* Tabs */
+.debug-tabs {
+  display: flex;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--dbg-border);
+}
+.debug-tab {
+  flex: 1;
+  padding: 8px 8px;
+  background: none;
+  border: none;
+  color: var(--dbg-subtext);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.5px;
+}
+.debug-tab:hover {
+  color: var(--dbg-accent);
+  background: rgba(225,36,36,0.04);
+}
+.debug-tab.active {
+  color: var(--dbg-accent);
+  background: var(--dbg-bg);
+  border-bottom-color: var(--dbg-accent);
+}
+
+/* Section wrapper */
+.debug-section {
+  padding: 12px;
+}
+
+/* Summary cards */
+.debug-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.debug-summary-card {
+  background: var(--dbg-muted);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.debug-summary-number {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dbg-accent);
+}
+.debug-summary-label {
+  font-size: 9px;
+  color: var(--dbg-subtext);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Time range box */
+.debug-time-range {
+  background: var(--dbg-muted);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.debug-time-range h4 { margin:0 0 6px 0; font-size:11px; color:var(--dbg-accent); font-weight:800; text-transform:uppercase; }
+.debug-time-range p { margin:0; font-size:10px; color:var(--dbg-text); line-height:1.4; }
+
+/* Unique people tags */
+.debug-people-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.debug-person-tag {
+  background: var(--dbg-accent);
+  border: 1px solid var(--dbg-accent);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.debug-person-tag.more { background: var(--dbg-subtext); border-color: var(--dbg-subtext); }
+
+/* Current view */
+.debug-current-summary {
+  background: #FEF3C7;
+  border: 1px solid var(--dbg-warning);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: var(--dbg-warning-ink);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* People list */
+.debug-people-list,
+.debug-people-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Person item */
+.debug-person-item {
+  background: var(--dbg-muted);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.debug-person-summary {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+}
+.debug-person-title {
+  font-weight:800;
+  color:var(--dbg-accent);
+  font-size:12px;
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.debug-person-meta { display:flex; gap:8px; align-items:center; color:var(--dbg-subtext); font-size:11px; }
+.debug-person-meta span { display:inline-block; }
+
+/* Actions container for person items */
+.debug-person-actions { display:flex; gap:8px; align-items:center; }
+
+/* Specific small person action button */
+.debug-person-btn {
+  --pad-x: 8px;
+  background: var(--dbg-accent);
+  border: 1px solid var(--dbg-accent);
+  color: #fff;
+  padding: 6px var(--pad-x);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all var(--dbg-transition);
+}
+.debug-person-btn:hover { background: var(--dbg-accent-dark); border-color: var(--dbg-accent-dark); transform: translateY(-2px); }
+.debug-person-btn:active { transform: translateY(0); }
+
+/* Timeline controls (search box, buttons) */
+.debug-timeline-controls {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+  align-items:center;
+}
+.debug-search-input {
+  flex:1;
+  padding:8px 10px;
+  border-radius:6px;
+  border:1px solid var(--dbg-border);
+  font-size:12px;
+  color:var(--dbg-text);
+  background: #fff;
+}
+.debug-search-input:focus { outline:none; border-color:var(--dbg-accent); box-shadow: 0 4px 12px rgba(225,36,36,0.06); }
+
+/* Search button primary */
+.debug-search-btn {
+  padding:8px 10px;
+  border-radius:6px;
+  border:none;
+  background:var(--dbg-accent);
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 4px 10px rgba(225,36,36,0.08);
+}
+.debug-search-btn:hover { background:var(--dbg-accent-dark); }
+
+/* Timeline list */
+.debug-timeline-list {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:200px;
+  overflow-y:auto;
+  padding-bottom:8px;
+}
+.debug-timeline-item {
+  background: var(--dbg-muted);
+  border: 1px solid var(--dbg-border);
+  border-radius: 8px;
+  padding: 8px;
+  transition: all var(--dbg-transition);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.debug-timeline-item.current {
+  border-color: var(--dbg-accent);
+  background: #FEF2F2;
+}
+.debug-timeline-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.debug-timeline-count {
+  font-size:11px;
+  color:var(--dbg-subtext);
+  background: #E2E8F0;
+  padding:4px 6px;
+  border-radius:6px;
+  font-weight:700;
+}
+
+/* Timeline person pill */
+.debug-timeline-person {
+  background: var(--dbg-accent);
+  color:#fff;
+  padding:4px 6px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:800;
+}
+
+/* No data */
+.debug-no-data {
+  text-align:center;
+  padding:20px 12px;
+  color:var(--dbg-subtext);
+}
+.debug-no-data p { margin:4px 0; font-size:11px; }
+
+/* Person Details drawer / panel at bottom or side of debug-panel */
+.debug-person-details {
+  border-top: 1px solid var(--dbg-border);
+  background: linear-gradient(180deg, #fff 0%, #FBFBFB 100%);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.debug-person-details-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.debug-person-details-header h4 { margin:0; font-size:12px; color:var(--dbg-accent); font-weight:900; }
+.debug-person-details-body { display:flex; flex-direction:column; gap:8px; font-size:12px; color:var(--dbg-text); }
+.debug-person-field { font-size:12px; color:var(--dbg-subtext); display:flex; gap:8px; align-items:flex-start; }
+.debug-person-field strong { color:var(--dbg-text); min-width:90px; display:inline-block; font-weight:800; }
+.debug-person-pre {
+  margin:0;
+  background:#F3F4F6;
+  border:1px solid var(--dbg-border);
+  padding:8px;
+  border-radius:6px;
+  font-size:11px;
+  overflow:auto;
+  max-height:180px;
+}
+
+/* Utility small badges */
+.debug-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 6px;
+  border-radius:6px;
+  font-weight:800;
+  font-size:11px;
+  color:#fff;
+  background:var(--dbg-accent);
+  border:1px solid var(--dbg-accent);
+}
+
+/* Scrollbar customizations (WebKit) */
+.debug-panel-content::-webkit-scrollbar,
+.debug-timeline-list::-webkit-scrollbar,
+.debug-person-details::-webkit-scrollbar {
+  width: var(--dbg-scrollbar-w);
+  height: var(--dbg-scrollbar-w);
+}
+.debug-panel-content::-webkit-scrollbar-track,
+.debug-timeline-list::-webkit-scrollbar-track,
+.debug-person-details::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+.debug-panel-content::-webkit-scrollbar-thumb,
+.debug-timeline-list::-webkit-scrollbar-thumb,
+.debug-person-details::-webkit-scrollbar-thumb {
+  background: var(--dbg-accent);
+  border-radius: 8px;
+}
+.debug-panel-content::-webkit-scrollbar-thumb:hover { background: var(--dbg-accent-dark); }
+
+/* Small helpers for icon + text alignment */
+.debug-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+}
+
+/* Animations */
+@keyframes dbg-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245,158,11,0.25); transform: translateY(0); }
+  70% { box-shadow: 0 0 0 10px rgba(245,158,11,0); transform: translateY(-2px); }
+  100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root { --dbg-panel-width: 280px; --dbg-panel-max-height: 340px; }
+  .debug-summary-grid { grid-template-columns: 1fr; }
+  .debug-timeline-list { max-height: 160px; }
+  .debug-person-pre { max-height: 120px; }
+  .debug-toggle-button { padding: 6px 10px; font-size: 9px; }
+  .debug-tab { font-size: 9px; padding: 6px 4px; }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  :root { --dbg-panel-width: calc(100vw - 20px); --dbg-panel-max-height: 260px; }
+  .debug-panel { top:50%; right:10px; transform: translateY(-50%); }
+  .debug-summary-number { font-size:16px; }
+  .debug-person-pre { font-size:11px; max-height:100px; }
+}
+
+/* Additional button variants used in the panel to ensure every button is covered */
+/* flat / subtle actions */
+.debug-btn--flat {
+  background: transparent;
+  color: var(--dbg-text);
+  border: 1px dashed transparent;
+}
+.debug-btn--flat:hover { background: rgba(55,65,81,0.03); }
+
+/* outline variant */
+.debug-btn--outline {
+  background: transparent;
+  color: var(--dbg-accent);
+  border: 1px solid var(--dbg-accent);
+}
+.debug-btn--outline:hover { background: rgba(225,36,36,0.06); color: var(--dbg-accent-dark); }
+
+/* pill small used for micro actions in rows */
+.debug-btn--pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* aria / keyboard helpers */
+.debug-btn[aria-pressed="true"] {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+/* Ensures any native <button> inside the debug panel inherits the consistent look */
+.debug-panel button,
+.debug-panel input[type="button"],
+.debug-panel input[type="submit"],
+.debug-panel .btn {
+  font-family: var(--dbg-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Specific override for header small close (if used outside .debug-close-button) */
+.debug-panel .close-small {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+}
+
+/* Backwards compatibility thin variant for extremely dense lists */
+.debug-dense .debug-person-item {
+  padding: 6px;
+  border-radius: 6px;
+}
+
+/* Final safety: ensure icons inside buttons don't expand the button */
+.debug-btn svg,
+.debug-btn img {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* End of Buffer Debug Panel CSS */
